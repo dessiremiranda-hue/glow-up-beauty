@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Up Beauty </title>
+    <style>
+        /* --- VARIABLES Y CONFIGURACIÓN BASE --- */
+        :root {
+            --primario: #fbcbc9;
+            --primario-oscuro: #e59a97;
+            --secundario: #d4af37; /* Dorado */
+            --oscuro: #2c2c2c;
+            --claro: #fffdfd;
+            --gris-suave: #f9f9f9;
+            --fuente-titulo: 'Playfair Display', Georgia, serif;
+            --fuente-cuerpo: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            color: var(--oscuro);
+            background-color: var(--claro);
+            line-height: 1.6;
+        }
+
+        /* --- COMPONENTES REUTILIZABLES --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--oscuro);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primario-oscuro);
+            color: white;
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            border: 2px solid var(--oscuro);
+            color: var(--oscuro);
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--oscuro);
+            color: white;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-family: var(--fuente-titulo);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--secundario);
+            margin: 15px auto 0;
+        }
+
+        /* --- HEADER & NAVEGACIÓN --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-family: var(--fuente-titulo);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--oscuro);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primario-oscuro);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primario-oscuro);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(255, 253, 253, 0.8), rgba(251, 203, 201, 0.6)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: var(--fuente-titulo);
+            font-size: 3.5rem;
+            color: var(--oscuro);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #4a4a4a;
+        }
+
+        /* --- SOBRE NOSOTROS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 15px 15px 0 var(--primario);
+        }
+
+        .about-text h3 {
+            font-family: var(--fuente-titulo);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* --- SERVICIOS (GRID) --- */
+        .servicios-bg {
+            background-color: var(--gris-suave);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .servicio-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--secundario);
+        }
+
+        .servicio-icono {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .servicio-card h3 {
+            font-family: var(--fuente-titulo);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .servicio-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* --- TESTIMONIOS --- */
+        .testimonios-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .testimonio-box {
+            background-color: var(--claro);
+            border: 1px solid #eee;
+            padding: 30px;
+            border-radius: 8px;
+            flex: 1;
+            min-wIdth: 300px;
+            max-wIdth: 450px;
+        }
+
+        .testimonio-box p {
+            font-italic: italic;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        .cliente-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cliente-info .avatar {
+            wIdth: 50px;
+            height: 50px;
+            background-color: var(--primario);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--oscuro);
+        }
+
+        /* --- CONTACTO & RESERVAS --- */
+        .contacto-bg {
+            background-color: var(--primario);
+            color: var(--oscuro);
+        }
+
+        .contacto-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .info-contacto h3 {
+            font-family: var(--fuente-titulo);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .info-detalles {
+            margin-top: 30px;
+        }
+
+        .info-detalles p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-reserva {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: var(--fuente-cuerpo);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primario-oscuro);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--oscuro);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Simplificado para entorno puramente HTML/CSS */
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid, .contacto-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img {
+                order: -1;
+            }
+            
+            .form-reserva {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">GLOW UP BEAUTY<span>.</span></a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#administracion">Administracion</a></li>
+            </ul>
+            <a href="#reservas" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Cita Online</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Resalta Tu Brillo Natural</h1>
+            <a href="#reservas" class="btn">Reserva Tu Experiencia</a>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="nosotros" class="about-grid">
+        <div class="about-text">
+            <h3>Tu espacio de renovación personal</h3>
+            <p>En <strong>Glow Up Beauty</strong>, creemos que la belleza comienza en el momento en que decides ser tú misma. Nos dedicamos a ofrecer servicios estéticos de alta calidad que no solo transforman tu apariencia, sino que también elevan tu confianza.</p>
+            <p>Nuestro equipo de estilistas y terapeutas certificados utiliza tecnología de vanguardia y productos premium de origen orgánico para garantizar resultados espectaculares y duraderos.</p>
+            <a href="#servicios" class="btn btn-secundario">Ver Tratamientos</a>
+        </div>
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Estética Glow Up">
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <div class="servicios-bg" id="servicios">
+        <section>
+            <h2 class="titulo-seccion">Nuestros Productos</h2>
+            <div class="servicios-grid">
+                
+                <div class="servicio-card">
+                    <span class="servicio-icono">✨</span>
+                    <h3>Rubores</h3>
+                    <p></p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icono">💄</span>
+                    <h3>Lip Combos</h3>
+                    <p></p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icono">💅</span>
+                    <h3>Rimel</h3>
+                    <p>Cuidado de manos y pies con esmaltado semipermanente, extensiones en gel y diseños artísticos personalizados.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icono">🧖‍♀️</span>
+                    <h3>Accesorios</h3>
+                    <p>Desconéctate del estrés diario con nuestras sesiones de masajes relajantes, descontracturantes y piedras calientes.</p>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACTO Y RESERVAS -->
+    <div class="contacto-bg" id="reservas">
+        <section class="contacto-container">
+            <div class="info-contacto">
+                <h3>Agenda Tu Cita Hoy</h3>
+                <p></p>
+                
+                <div class="info-detalles">
+                    <p>📞 <strong>Teléfono:</strong> +123 4567-8901</p>
+                    <p>⏰ <strong>Horarios:</strong> Lun - Sáb: 9:00 AM - 7:00 PM</p>
+                </div>
+            </div>
+
+            <div class="form-reserva">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('¡Gracias! Tu solicitud de reserva ha sido enviada con éxito.');">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" placeholder="Ej. María Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio">Selecciona los Productos</label>
+                        <select id="servicio" required>
+                            <option value="">-- Elige una opción --</option>
+                            <option value="facial">Rubores</option>
+                            <option value="estilismo">Lip Combos</option>
+                            <option value="uñas">Rimel</option>
+                            <option value="spa">Accesorios</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha">Fecha Deseada de Entrega</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Solicitar Reserva</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Glow Up Beauty. Todos los derechos reservados.</p>
+        <p style="font-size: 0.75rem; margin-top: 10px; opacity: 0.5;"></p>
+    </footer>
+
+</body>
+</html>
